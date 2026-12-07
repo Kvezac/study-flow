@@ -67,6 +67,7 @@ class GetCourseStructureUseCase:
                 title=section.title,
                 description=section.description,
                 position=section.position,
+                question_ids=list(section.question_ids),
                 lectures=await self._build_lectures(section.lecture_ids),
             )
             for section in sorted(sections, key=lambda item: item.position)

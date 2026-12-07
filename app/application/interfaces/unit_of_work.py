@@ -1,9 +1,12 @@
 from abc import ABC, abstractmethod
 
 from app.application.interfaces.repositories import (
+    AnswerOptionRepository,
     CourseRepository,
     LectureRepository,
     ModuleRepository,
+    QuestionAttemptRepository,
+    QuestionRepository,
     SectionRepository,
     UserRepository,
 )
@@ -14,7 +17,10 @@ class UnitOfWork(ABC):
     modules: ModuleRepository
     sections: SectionRepository
     lectures: LectureRepository
+    questions: QuestionRepository
     users: UserRepository
+    answer_options: AnswerOptionRepository
+    question_attempts: QuestionAttemptRepository
 
     @abstractmethod
     async def __aenter__(self) -> "UnitOfWork":
