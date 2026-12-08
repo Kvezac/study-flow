@@ -2,7 +2,6 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from app.application.exceptions import (
-    PermissionDeniedError,
     QuestionAlreadyUsedError,
     QuestionNotFoundError,
 )
@@ -29,9 +28,6 @@ class UpdateQuestionUseCase:
         self.course_access_service = CourseAccessService(uow)
 
     async def execute(self, command: UpdateQuestionCommand) -> Question:
-        if not command.actor.can_manage_interactive_content():
-            raise PermissionDeniedError("User cannot manage interactive content.")
-
         async with self.uow:
             question = await self.uow.questions.get_by_id(command.question_id)
             if question is None:
